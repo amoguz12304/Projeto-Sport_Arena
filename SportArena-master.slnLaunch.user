@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Novo Perfil",
+    "Projects": [
+      {
+        "Path": "ApiSportArena\\ApiSportArena.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SportArena\\SportArena.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

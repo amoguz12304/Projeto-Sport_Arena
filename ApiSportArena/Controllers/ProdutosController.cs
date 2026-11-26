@@ -10,14 +10,14 @@ namespace ApiSportArena.Controllers
     [ApiController]
     public class ProdutosController(ProdutoService produtoService) : ControllerBase
     {
-        [Authorize(Roles = "Admin, Funcionário, Cliente")]
+        
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Produto>>> GetProdutos()
         {
             return Ok(await produtoService.GetProdutos());
         }
 
-        [Authorize(Roles = "Admin, Funcionário, Cliente")]
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Produto>> GetProdutoById(Guid id)
         {
@@ -40,6 +40,26 @@ namespace ApiSportArena.Controllers
         {
             var produtoAtualizado = await produtoService.PutProduto(id, produto);
             return produtoAtualizado is not null ? NoContent() : NotFound();
+        }
+
+        [HttpPut("{id}/estoque")]
+        public async Task<IActionResult> MovimentarEstoque(Guid id, [FromBody] int quantidade)
+        {
+            try
+            {
+                var sucesso = await produtoService.MovimentarEstoque(id, quantidade);
+
+                if (!sucesso)
+                {
+                    return Conflict("Estoque insuficiente");
+                }
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
 
         [Authorize(Roles = "Admin")]

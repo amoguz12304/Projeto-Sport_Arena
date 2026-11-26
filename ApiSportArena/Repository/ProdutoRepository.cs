@@ -32,6 +32,16 @@ namespace ApiSportArena.Repository
                 .AnyAsync(p => p.Nome == nome &&  p.Modelo == modelo);
         }
 
+        public async Task<bool> MovimentarEstoque(Guid id, int quantidade)
+        {
+            var linhas = await _context.Produtos
+                .Where(p => p.Id == id && p.Estoque + quantidade >= 0)
+                .ExecuteUpdateAsync(s => s.SetProperty(
+                    p => p.Estoque, p => p.Estoque + quantidade));
+
+            return linhas > 0;
+        }
+
         public async Task<Produto?> GetProdutoById(Guid id)
         {
             return await _context.Produtos

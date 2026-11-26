@@ -1,7 +1,9 @@
 ﻿using ApiSportArena.Models;
 using ApiSportArena.Repository;
 using ApiSportArena.Data;
-using Microsoft.EntityFrameworkCore;namespace ApiSportArena.Services
+using Microsoft.EntityFrameworkCore;
+
+namespace ApiSportArena.Services
 {
     public class ProdutoService
     {
@@ -59,6 +61,20 @@ using Microsoft.EntityFrameworkCore;namespace ApiSportArena.Services
             await _repository.Update(produtoExistente);
 
             return produtoExistente;
+        }
+
+
+        public async Task<bool> MovimentarEstoque(Guid id, int quantidade)
+        {
+            var produto = await _repository.GetProdutoById(id);
+
+            if (produto == null)
+            {
+                throw new KeyNotFoundException("Produto não encontrado");
+            }
+
+            // false = estoque insuficiente
+            return await _repository.MovimentarEstoque(id, quantidade);
         }
 
         public async Task<bool> DeleteProduto(Guid id)

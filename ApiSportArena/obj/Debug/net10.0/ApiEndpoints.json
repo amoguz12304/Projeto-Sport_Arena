@@ -452,6 +452,27 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "ApiSportArena.Controllers.ProdutosController",
+    "Method": "MovimentarEstoque",
+    "RelativePath": "api/Produtos/{id}/estoque",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "quantidade",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ApiSportArena.Controllers.usuariosController",
     "Method": "GetUsuarios",
     "RelativePath": "api/usuarios",
